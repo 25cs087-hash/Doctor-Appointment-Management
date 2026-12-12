@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+
+<html lang="en"> <head>     <meta charset="UTF-8">     <meta name="viewport" content="width=device-width, initial-scale=1.0">     <title>Doctor Appointment Management System</title>     <link rel="stylesheet" href="style.css"> </head>
+
+<body>
+
+<header>
+    <h1>CarePoint</h1>
+    <p>Doctor Appointment Management System</p>
+</header>
+
+<nav>
+    <button onclick="showSection('dashboard')">Dashboard</button>
+    <button onclick="showSection('doctors')">Doctors</button>
+    <button onclick="showSection('patients')">Patients</button>
+    <button onclick="showSection('appointments')">Appointments</button>
+</nav>
+
+<main>
+
+<!-- DASHBOARD -->
+
+<section id="dashboard">
+
+    <h2>Dashboard</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Doctors</h3>
+            <p id="doctorCount">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Patients</h3>
+            <p id="patientCount">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Appointments</h3>
+            <p id="appointmentCount">0</p>
+        </div>
+
+    </div>
+
+    <h2>Welcome to CarePoint</h2>
+    <p>Manage doctors, patients and appointments efficiently.</p>
+
+</section>
+
+
+<!-- DOCTOR MANAGEMENT -->
+
+<section id="doctors" class="hidden">
+
+    <h2>Doctor Management</h2>
+
+    <div class="form">
+
+        <input type="text" id="doctorName"
+               placeholder="Doctor Name">
+
+        <input type="text" id="specialization"
+               placeholder="Specialization">
+
+        <button onclick="addDoctor()">Add Doctor</button>
+
+    </div>
+
+    <h3>Doctor Records</h3>
+
+    <div id="doctorList"></div>
+
+</section>
+
+
+<!-- PATIENT MANAGEMENT -->
+
+<section id="patients" class="hidden">
+
+    <h2>Patient Registration</h2>
+
+    <div class="form">
+
+        <input type="text" id="patientName"
+               placeholder="Patient Name">
+
+        <input type="number" id="patientAge"
+               placeholder="Patient Age" min="1" max="120">
+
+        <button onclick="addPatient()">Register Patient</button>
+
+    </div>
+
+    <h3>Patient Records</h3>
+
+    <div id="patientList"></div>
+
+</section>
+
+
+<!-- APPOINTMENT MANAGEMENT -->
+
+<section id="appointments" class="hidden">
+
+    <h2>Book Appointment</h2>
+
+    <div class="form">
+
+        <select id="appointmentPatient">
+            <option value="">Select Patient</option>
+        </select>
+
+        <select id="appointmentDoctor">
+            <option value="">Select Doctor</option>
+        </select>
+
+        <input type="date" id="appointmentDate">
+
+        <input type="time" id="appointmentTime">
+
+        <button onclick="bookAppointment()">Book Appointment</button>
+
+    </div>
+
+    <h2>Search Appointments</h2>
+
+    <input type="text" id="searchInput"
+           placeholder="Enter Reference ID or Patient Name">
+
+    <button onclick="searchAppointment()">Search</button>
+
+    <button onclick="displayAppointments()">Show All</button>
+
+    <div id="appointmentList"></div>
+
+</section>
+
+</main>
+
+<footer>
+    <p>CarePoint | Doctor Appointment Management System</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
